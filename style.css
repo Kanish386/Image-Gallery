@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  color: #fff;
+  background: #000;
+}
+
+/* Animated 3D Gradient Background */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, #1e3c72, #2a5298, #000);
+  background-size: 400% 400%;
+  animation: moveBackground 15s ease infinite;
+  filter: blur(100px);
+  z-index: -1;
+}
+
+/* Subtle motion that loops through the gradient */
+@keyframes moveBackground {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/*Header Section */
+header {
+  text-align: center;
+  padding: 60px 10px 25px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+header h1 {
+  font-size: 2.8rem;
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+}
+
+header p {
+  font-size: 1rem;
+  color: #ddd;
+  margin-top: 8px;
+}
+
+/* 🖼️ Gallery Layout */
+.gallery {
+  width: 90%;
+  max-width: 1100px;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Each image tile */
+.gallery a {
+  display: block;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: perspective(1000px) rotateY(0deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Light reflection effect overlay */
+.gallery a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.25), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Hover effects for 3D rotation and glow */
+.gallery a:hover::before {
+  opacity: 1;
+}
+
+.gallery a:hover {
+  transform: perspective(1000px) rotateY(10deg) scale(1.08);
+  box-shadow: 0 15px 35px rgba(0, 255, 255, 0.6);
+}
+
+/* Image styling */
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/*Footer Section */
+footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 1rem;
+  opacity: 0.85;
+  text-shadow: 0 0 10px cyan;
+}
